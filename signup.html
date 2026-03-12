@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up – FOODIE</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #e8192c;
+      --cream: #fff8f0;
+      --dark: #1a0a00;
+      --muted: #7a6a60;
+      --border: #f0e8e0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); min-height: 100vh; display: flex; flex-direction: column; }
+    h1,h2,h3 { font-family: 'Playfair Display', serif; }
+
+    .navbar { background:#fff; border-bottom:1px solid var(--border); padding:14px 0; box-shadow:0 2px 20px rgba(0,0,0,.06); }
+    .navbar-brand { font-family:'Playfair Display',serif; font-weight:900; font-size:1.7rem; color:var(--red)!important; letter-spacing:-1px; }
+
+    .auth-wrapper {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 70px);
+    }
+    @media (max-width: 768px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+      .auth-visual { display: none; }
+    }
+
+    /* VISUAL PANEL */
+    .auth-visual {
+      background: linear-gradient(160deg, #ff6b7a 0%, #e8192c 60%, #8b0011 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+      order: 2;
+    }
+    .auth-visual::before {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,.07);
+      border-radius: 50%;
+    }
+    .auth-visual::after {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 250px; height: 250px;
+      background: rgba(255,255,255,.05);
+      border-radius: 50%;
+    }
+    .visual-content { position: relative; z-index: 1; text-align: center; }
+    .visual-emoji { font-size: 7rem; display: block; margin-bottom: 24px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+    .visual-content h2 { color: #fff; font-size: 2rem; margin-bottom: 14px; }
+    .visual-content p { color: rgba(255,255,255,.82); font-size: .95rem; line-height: 1.7; max-width: 300px; margin: 0 auto 32px; }
+
+    .perk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(255,255,255,.12);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      text-align: left;
+      color: #fff;
+      backdrop-filter: blur(10px);
+    }
+    .perk-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .perk-title { font-weight: 700; font-size: .9rem; }
+    .perk-desc { font-size: .8rem; opacity: .75; }
+
+    /* FORM PANEL */
+    .auth-form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 40px;
+      background: #fff;
+      order: 1;
+    }
+    .auth-form-box { width: 100%; max-width: 440px; }
+    .auth-logo { font-family:'Playfair Display',serif; font-weight:900; font-size:1.5rem; color:var(--red); margin-bottom:8px; }
+    .auth-form-box h2 { font-size: 1.9rem; font-weight: 900; margin-bottom: 6px; color: var(--dark); }
+    .subtitle { color: var(--muted); font-size: .9rem; margin-bottom: 28px; }
+
+    /* SOCIAL */
+    .btn-social {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px;
+      font-weight: 600; font-size: .86rem; background: #fff; color: var(--dark);
+      cursor: pointer; transition: all .2s; text-decoration: none; width: 100%;
+    }
+    .btn-social:hover { border-color: var(--red); color: var(--red); transform: translateY(-1px); }
+    .divider { display:flex; align-items:center; gap:14px; margin:20px 0; color:var(--muted); font-size:.8rem; }
+    .divider::before,.divider::after { content:''; flex:1; height:1px; background:var(--border); }
+
+    /* FORM */
+    .form-label { font-size: .83rem; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+    .form-control {
+      border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 11px 16px; font-size: .9rem; font-family: 'DM Sans', sans-serif;
+      transition: all .2s; background: var(--cream);
+    }
+    .form-control:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(232,25,44,.1); background:#fff; outline:none; }
+    .form-control.is-valid { border-color: #2ecc71; }
+    .form-control.is-invalid { border-color: #e74c3c; }
+    .input-group .form-control { border-right:none; border-radius:12px 0 0 12px; }
+    .input-group-text { border:1.5px solid var(--border); border-left:none; border-radius:0 12px 12px 0; background:var(--cream); cursor:pointer; color:var(--muted); transition:color .2s; }
+    .input-group-text:hover { color:var(--red); }
+
+    /* PASSWORD STRENGTH */
+    .pwd-strength { margin-top: 8px; }
+    .pwd-bar { height: 4px; border-radius: 50px; background: var(--border); overflow: hidden; }
+    .pwd-fill { height: 100%; border-radius: 50px; width: 0; transition: all .3s; }
+    .pwd-label { font-size: .75rem; margin-top: 4px; font-weight: 600; }
+
+    .form-check-input:checked { background-color: var(--red); border-color: var(--red); }
+    .form-check-label { font-size: .83rem; color: var(--muted); }
+    .terms-link { color: var(--red); text-decoration: none; font-weight: 600; }
+
+    /* STEPS */
+    .step-indicator {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .step {
+      flex: 1; height: 4px; border-radius: 50px;
+      background: var(--border);
+      transition: background .4s;
+    }
+    .step.active { background: var(--red); }
+    .step.done { background: #2ecc71; }
+
+    .btn-submit {
+      width: 100%; background: var(--red); color: #fff; border: none;
+      border-radius: 14px; padding: 14px; font-weight: 700; font-size: 1rem;
+      transition: all .25s; box-shadow: 0 6px 24px rgba(232,25,44,.3);
+      font-family: 'DM Sans', sans-serif; cursor: pointer;
+    }
+    .btn-submit:hover { background: #c0001f; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232,25,44,.4); }
+    .btn-submit:disabled { background: var(--border); color: var(--muted); box-shadow: none; transform: none; cursor: not-allowed; }
+
+    .login-link { text-align:center; margin-top:20px; font-size:.86rem; color:var(--muted); }
+    .login-link a { color:var(--red); font-weight:700; text-decoration:none; }
+    .login-link a:hover { text-decoration:underline; }
+
+    footer { background: var(--dark); color: rgba(255,255,255,.5); text-align: center; padding: 16px; font-size: .8rem; }
+    footer span { color: var(--red); font-family:'Playfair Display',serif; font-weight:700; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">FOODIE</a>
+    <div class="ms-auto d-flex gap-3">
+      <a href="login.html" style="color:var(--red);font-weight:600;font-size:.9rem;text-decoration:none;padding:8px 0">Login</a>
+      <a href="signup.html" style="background:var(--red);color:#fff;border-radius:50px;padding:8px 20px;font-weight:600;font-size:.9rem;text-decoration:none">Sign Up</a>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-wrapper">
+
+  <!-- FORM -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+      <div class="auth-logo">FOODIE</div>
+      <h2>Create Account</h2>
+      <p class="subtitle">Join 1M+ food lovers. It's free and takes 30 seconds!</p>
+
+      <!-- STEP INDICATOR -->
+      <div class="step-indicator">
+        <div class="step active" id="step1bar"></div>
+        <div class="step" id="step2bar"></div>
+        <div class="step" id="step3bar"></div>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="row g-2 mb-1">
+        <div class="col-6"><a href="#" class="btn-social"><img src="https://www.google.com/favicon.ico" width="16" height="16" alt="G"> Google</a></div>
+        <div class="col-6"><a href="#" class="btn-social"><i class="fab fa-facebook-f" style="color:#1877f2"></i> Facebook</a></div>
+      </div>
+      <div class="divider">or fill in your details</div>
+
+      <form id="signupForm" onsubmit="handleSignup(event)">
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-control" id="fname" placeholder="John" required oninput="validateField(this, 2)" />
+          </div>
+          <div class="col-6">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-control" id="lname" placeholder="Doe" required oninput="validateField(this, 2)" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="email" placeholder="hello@example.com" required oninput="validateEmail(this)" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Phone Number</label>
+            <div class="input-group">
+              <span class="input-group-text" style="border-right:none;border-radius:12px 0 0 12px;border:1.5px solid var(--border)">🇺🇸 +1</span>
+              <input type="tel" class="form-control" id="phone" placeholder="(555) 000-0000" style="border-left:none;border-radius:0 12px 12px 0;" />
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="password" placeholder="Create a strong password" required oninput="checkPasswordStrength(this.value)" />
+              <span class="input-group-text" onclick="togglePassword('password', this)"><i class="fa fa-eye-slash"></i></span>
+            </div>
+            <div class="pwd-strength">
+              <div class="pwd-bar"><div class="pwd-fill" id="pwdFill"></div></div>
+              <div class="pwd-label" id="pwdLabel" style="color:var(--muted)"></div>
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Confirm Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="confirmPwd" placeholder="Repeat your password" required oninput="validateConfirmPwd(this)" />
+              <span class="input-group-text" onclick="togglePassword('confirmPwd', this)"><i class="fa fa-eye-slash"></i></span>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="terms" required />
+              <label class="form-check-label" for="terms">
+                I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+              </label>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="promo" checked />
+              <label class="form-check-label" for="promo">
+                Send me exclusive deals and offers via email 🎉
+              </label>
+            </div>
+          </div>
+          <div class="col-12 mt-2">
+            <button type="submit" class="btn-submit" id="submitBtn">Create My Account <i class="fa fa-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+      </form>
+
+      <div id="signupMsg" class="mt-3 text-center" style="display:none;"></div>
+
+      <div class="login-link">
+        Already have an account? <a href="login.html">Sign in here</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL -->
+  <div class="auth-visual">
+    <div class="visual-content">
+      <span class="visual-emoji">🎉</span>
+      <h2>Join the FOODIE<br>Community!</h2>
+      <p>Create your free account and unlock the best food delivery experience in your city.</p>
+      <div class="perk-item">
+        <div class="perk-icon">🎁</div>
+        <div>
+          <div class="perk-title">Free First Delivery</div>
+          <div class="perk-desc">Get your first order delivered absolutely free</div>
+        </div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">⭐</div>
+        <div>
+          <div class="perk-title">Loyalty Rewards</div>
+          <div class="perk-desc">Earn points on every order and redeem for discounts</div>
+        </div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">🔔</div>
+        <div>
+          <div class="perk-title">Real-time Tracking</div>
+          <div class="perk-desc">Watch your food travel from kitchen to your door</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2026 <span>FOODIE</span> – All rights reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script>
+  function togglePassword(id, btn) {
+    const input = document.getElementById(id);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') { input.type = 'text'; icon.className = 'fa fa-eye'; }
+    else { input.type = 'password'; icon.className = 'fa fa-eye-slash'; }
+  }
+
+  function validateField(el, minLen) {
+    if (el.value.length >= minLen) el.classList.add('is-valid');
+    else el.classList.remove('is-valid');
+  }
+
+  function validateEmail(el) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (re.test(el.value)) el.classList.add('is-valid');
+    else el.classList.remove('is-valid');
+  }
+
+  function validateConfirmPwd(el) {
+    const pwd = document.getElementById('password').value;
+    if (el.value === pwd && el.value.length > 0) {
+      el.classList.add('is-valid'); el.classList.remove('is-invalid');
+    } else {
+      el.classList.add('is-invalid'); el.classList.remove('is-valid');
+    }
+  }
+
+  function checkPasswordStrength(val) {
+    const fill = document.getElementById('pwdFill');
+    const label = document.getElementById('pwdLabel');
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+
+    const configs = [
+      { w: '0%', c: 'transparent', t: '' },
+      { w: '25%', c: '#e74c3c', t: 'Weak' },
+      { w: '50%', c: '#f39c12', t: 'Fair' },
+      { w: '75%', c: '#3498db', t: 'Good' },
+      { w: '100%', c: '#2ecc71', t: 'Strong 💪' },
+    ];
+    const cfg = configs[score] || configs[0];
+    fill.style.width = cfg.w;
+    fill.style.background = cfg.c;
+    label.textContent = cfg.t;
+    label.style.color = cfg.c;
+
+    // update step bars
+    if (val.length > 0) {
+      document.getElementById('step1bar').classList.add('done');
+      document.getElementById('step2bar').classList.add('active');
+    }
+    if (score >= 3) document.getElementById('step2bar').classList.add('done');
+    if (score === 4) {
+      document.getElementById('step3bar').classList.add('active');
+      document.getElementById('step3bar').classList.add('done');
+    }
+  }
+
+  function handleSignup(e) {
+    e.preventDefault();
+    const pwd = document.getElementById('password').value;
+    const conf = document.getElementById('confirmPwd').value;
+    if (pwd !== conf) {
+      const msg = document.getElementById('signupMsg');
+      msg.style.display = 'block';
+      msg.innerHTML = '<span style="color:#e74c3c;font-weight:600">❌ Passwords do not match!</span>';
+      return;
+    }
+    const btn = document.getElementById('submitBtn');
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-1"></i> Creating your account...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fa fa-check me-1"></i> Account Created!';
+      btn.style.background = '#2ecc71';
+      const msg = document.getElementById('signupMsg');
+      msg.style.display = 'block';
+      msg.innerHTML = '<span style="color:#2ecc71;font-weight:600">🎉 Welcome to FOODIE! Redirecting...</span>';
+      setTimeout(() => { window.location.href = 'index.html'; }, 1800);
+    }, 2000);
+  }
+</script>
+</body>
+</html>

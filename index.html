@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FOODIE – Be The Fastest In Delivering Your Food</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #e8192c;
+      --red-light: #ff4d5e;
+      --cream: #fff8f0;
+      --dark: #1a0a00;
+      --muted: #7a6a60;
+      --card-bg: #ffffff;
+      --border: #f0e8e0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand { font-family: 'Playfair Display', serif; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 2px 20px rgba(0,0,0,.06);
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.7rem;
+      color: var(--red) !important;
+      letter-spacing: -1px;
+    }
+    .nav-link {
+      font-weight: 500;
+      color: var(--dark) !important;
+      font-size: .92rem;
+      letter-spacing: .3px;
+      transition: color .2s;
+    }
+    .nav-link:hover { color: var(--red) !important; }
+    .btn-nav-login {
+      border: 1.5px solid var(--red);
+      color: var(--red);
+      border-radius: 50px;
+      padding: 6px 22px;
+      font-weight: 600;
+      font-size: .88rem;
+      transition: all .2s;
+    }
+    .btn-nav-login:hover { background: var(--red); color: #fff; }
+    .btn-nav-signup {
+      background: var(--red);
+      color: #fff;
+      border-radius: 50px;
+      padding: 6px 22px;
+      font-weight: 600;
+      font-size: .88rem;
+      transition: all .2s;
+    }
+    .btn-nav-signup:hover { background: #c0001f; }
+    .cart-icon { font-size: 1.3rem; color: var(--red); position: relative; }
+    .cart-badge {
+      position: absolute;
+      top: -6px; right: -8px;
+      background: var(--red);
+      color: #fff;
+      font-size: .6rem;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #fff 55%, #ffeaea 100%);
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #ffd6d6 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: #ffeaea;
+      color: var(--red);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--red); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 420px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .btn-primary-red {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 32px;
+      font-weight: 700;
+      font-size: .95rem;
+      transition: all .25s;
+      box-shadow: 0 6px 24px rgba(232,25,44,.35);
+    }
+    .btn-primary-red:hover { background: #c0001f; transform: translateY(-2px); }
+    .btn-outline-red {
+      border: 2px solid var(--red);
+      color: var(--red);
+      border-radius: 50px;
+      padding: 11px 28px;
+      font-weight: 600;
+      font-size: .95rem;
+      background: transparent;
+      transition: all .25s;
+    }
+    .btn-outline-red:hover { background: var(--red); color: #fff; }
+    .hero-img {
+      width: 100%;
+      max-width: 480px;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 20px 40px rgba(232,25,44,.18));
+    }
+    .hero-badge {
+      position: absolute;
+      background: #fff;
+      border-radius: 16px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .82rem;
+      font-weight: 600;
+      animation: floatBadge 2.5s ease-in-out infinite;
+    }
+    .badge-top { top: 80px; right: 20px; }
+    .badge-bottom { bottom: 80px; right: 60px; animation-delay: .8s; }
+    .badge-icon { font-size: 1.4rem; }
+
+    /* ── FEATURES ── */
+    .features { background: #fff; padding: 70px 0; }
+    .section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 900;
+      margin-bottom: 50px;
+    }
+    .feature-card {
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      transition: all .3s;
+      background: #fff;
+      cursor: pointer;
+    }
+    .feature-card:hover {
+      border-color: var(--red);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(232,25,44,.1);
+    }
+    .feature-icon {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: #ffeaea;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.8rem;
+    }
+    .feature-card h5 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .feature-card p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+
+    /* ── MENU ── */
+    .menu-section { padding: 70px 0; background: var(--cream); }
+    .category-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+    .cat-tab {
+      padding: 8px 22px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      color: var(--muted);
+    }
+    .cat-tab.active, .cat-tab:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .food-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      transition: all .3s;
+    }
+    .food-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+    .food-card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #ffd6d6, #ffb3b3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .food-card-body { padding: 16px; }
+    .food-card-body h6 { font-weight: 700; margin-bottom: 4px; font-size: .95rem; }
+    .food-rating { color: #f4b942; font-size: .8rem; }
+    .food-price { font-weight: 800; color: var(--red); font-size: 1.1rem; }
+    .food-add {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--red);
+      border: none;
+      color: #fff;
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .food-add:hover { background: #c0001f; transform: scale(1.1); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: #fff; padding: 70px 0; }
+    .testimonial-card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 32px;
+      border: 1.5px solid var(--border);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--red);
+      opacity: .15;
+      position: absolute;
+      top: 10px; left: 20px;
+      line-height: 1;
+    }
+    .testimonial-card p { color: var(--muted); font-size: .92rem; line-height: 1.7; margin-bottom: 20px; }
+    .reviewer-img {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, #e8192c, #ff7a7a);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .reviewer-name { font-weight: 700; font-size: .9rem; }
+    .reviewer-role { color: var(--muted); font-size: .78rem; }
+
+    /* ── APP SECTION ── */
+    .app-section {
+      background: linear-gradient(135deg, #e8192c 0%, #ff4d5e 100%);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-section::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 350px; height: 350px;
+      background: rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+    .app-section h2 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+    .app-section p { color: rgba(255,255,255,.8); font-size: 1rem; line-height: 1.7; margin-bottom: 28px; }
+    .btn-store {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--dark);
+      border-radius: 14px;
+      padding: 10px 22px;
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-store:hover { background: var(--dark); color: #fff; transform: translateY(-2px); }
+    .btn-store i { font-size: 1.5rem; }
+    .phone-mockup {
+      max-width: 280px;
+      filter: drop-shadow(0 30px 60px rgba(0,0,0,.3));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.7);
+      padding: 60px 0 30px;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--red);
+    }
+    .footer h6 { color: #fff; font-weight: 700; margin-bottom: 18px; letter-spacing: .5px; }
+    .footer a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .88rem; display: block; margin-bottom: 10px; transition: color .2s; }
+    .footer a:hover { color: var(--red); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; margin-top: 40px; font-size: .83rem; }
+    .social-icons a { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.08); align-items: center; justify-content: center; color: #fff; margin-right: 8px; transition: all .2s; text-decoration: none; }
+    .social-icons a:hover { background: var(--red); transform: translateY(-3px); }
+
+    /* Animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all .6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">FOODIE</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <a href="#" class="position-relative cart-icon"><i class="fa fa-shopping-bag"></i><span class="cart-badge">3</span></a>
+        <a href="login.html" class="btn btn-nav-login">Login</a>
+        <a href="signup.html" class="btn btn-nav-signup">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <span class="hero-tag">🍔 Fast & Fresh Delivery</span>
+        <h1>Be The Fastest In<br>Delivering Your <span>Food</span></h1>
+        <p>Order your favourite meals from the best restaurants near you. Fresh, hot, and delivered in under 30 minutes — guaranteed.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="signup.html" class="btn btn-primary-red">Order Now <i class="fa fa-arrow-right ms-1"></i></a>
+          <a href="#" class="btn btn-outline-red"><i class="fa fa-play-circle me-1"></i> Order History</a>
+        </div>
+        <div class="d-flex gap-4 mt-5">
+          <div><h3 style="color:var(--red);font-weight:900;">1M+</h3><p class="mb-0" style="font-size:.82rem;color:var(--muted);">Happy Customers</p></div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div><h3 style="color:var(--red);font-weight:900;">500+</h3><p class="mb-0" style="font-size:.82rem;color:var(--muted);">Restaurant Partners</p></div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div><h3 style="color:var(--red);font-weight:900;">30m</h3><p class="mb-0" style="font-size:.82rem;color:var(--muted);">Avg. Delivery</p></div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center position-relative">
+        <div style="width:380px;height:380px;background:linear-gradient(135deg,#ffd6d6,#ffb3b3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;position:relative;">
+          <span style="font-size:10rem;">🍔</span>
+          <div class="hero-badge badge-top">
+            <span class="badge-icon">⚡</span>
+            <div><div style="font-size:.78rem;color:var(--muted);">Delivery in</div><div style="color:var(--dark);">25 mins</div></div>
+          </div>
+          <div class="hero-badge badge-bottom">
+            <span class="badge-icon">⭐</span>
+            <div><div style="font-size:.78rem;color:var(--muted);">Rating</div><div style="color:var(--dark);">4.9 / 5.0</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container text-center">
+    <p class="section-label">Why Choose Us</p>
+    <h2 class="section-title">Your Favorite Food<br>Delivery Partner</h2>
+    <div class="row g-4">
+      <div class="col-md-4 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon"><span>📋</span></div>
+          <h5>Easy to Order</h5>
+          <p>Browse hundreds of restaurants, pick your favourites, and place an order in just a few taps.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up" style="transition-delay:.15s">
+        <div class="feature-card" style="border-color:var(--red);box-shadow:0 16px 40px rgba(232,25,44,.12);">
+          <div class="feature-icon" style="background:#e8192c;"><span style="filter:brightness(10)">🚀</span></div>
+          <h5>Express Delivery</h5>
+          <p>Our delivery partners are always nearby. Get your food hot at your doorstep in 30 minutes or less.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up" style="transition-delay:.3s">
+        <div class="feature-card">
+          <div class="feature-icon"><span>🏅</span></div>
+          <h5>Best Quality</h5>
+          <p>We partner only with top-rated restaurants that meet our strict hygiene and quality standards.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section">
+  <div class="container">
+    <p class="section-label">Our Menu</p>
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+      <h2 class="section-title mb-0">Menu That Always Make You<br>Fall In Love</h2>
+    </div>
+    <div class="category-tabs">
+      <div class="cat-tab active">All</div>
+      <div class="cat-tab">🍕 Pizza</div>
+      <div class="cat-tab">🍔 Burger</div>
+      <div class="cat-tab">🌮 Tacos</div>
+      <div class="cat-tab">🍜 Noodles</div>
+      <div class="cat-tab">🍣 Sushi</div>
+      <div class="cat-tab">🥗 Salads</div>
+    </div>
+    <div class="row g-4">
+      <!-- Food cards -->
+      <div class="col-6 col-md-3 fade-up">
+        <div class="food-card">
+          <div class="food-card-img">🍔</div>
+          <div class="food-card-body">
+            <h6>Double Beef Burger</h6>
+            <div class="food-rating mb-1">★★★★★ <span style="color:var(--muted);font-size:.78rem">(120)</span></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="food-price">$8.99</span>
+              <button class="food-add">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 fade-up" style="transition-delay:.1s">
+        <div class="food-card">
+          <div class="food-card-img">🍕</div>
+          <div class="food-card-body">
+            <h6>Pepperoni Pizza</h6>
+            <div class="food-rating mb-1">★★★★☆ <span style="color:var(--muted);font-size:.78rem">(98)</span></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="food-price">$12.50</span>
+              <button class="food-add">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 fade-up" style="transition-delay:.2s">
+        <div class="food-card">
+          <div class="food-card-img">🍜</div>
+          <div class="food-card-body">
+            <h6>Ramen Noodle Bowl</h6>
+            <div class="food-rating mb-1">★★★★★ <span style="color:var(--muted);font-size:.78rem">(74)</span></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="food-price">$9.75</span>
+              <button class="food-add">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 fade-up" style="transition-delay:.3s">
+        <div class="food-card">
+          <div class="food-card-img">🌮</div>
+          <div class="food-card-body">
+            <h6>Street Tacos Trio</h6>
+            <div class="food-rating mb-1">★★★★★ <span style="color:var(--muted);font-size:.78rem">(55)</span></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="food-price">$7.25</span>
+              <button class="food-add">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 fade-up">
+        <div class="food-card">
+          <div class="food-card-img">🍣</div>
+          <div class="food-card-body">
+            <h6>Sushi Platter 12pc</h6>
+            <div class="food-rating mb-1">★★★★★ <span style="color:var(--muted);font-size:.78rem">(89)</span></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="food-price">$18.99</span>
+              <button class="food-add">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 fade-up" style="transition-delay:.1s">
+        <div class="food-card">
+          <div class="food-card-img">🥗</div>
+          <div class="food-card-body">
+            <h6>Caesar Salad Bowl</h6>
+            <div class="food-rating mb-1">★★★★☆ <span style="color:var(--muted);font-size:.78rem">(43)</span></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="food-price">$6.50</span>
+              <button class="food-add">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 fade-up" style="transition-delay:.2s">
+        <div class="food-card">
+          <div class="food-card-img">🍗</div>
+          <div class="food-card-body">
+            <h6>Crispy Fried Chicken</h6>
+            <div class="food-rating mb-1">★★★★★ <span style="color:var(--muted);font-size:.78rem">(112)</span></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="food-price">$10.25</span>
+              <button class="food-add">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 fade-up" style="transition-delay:.3s">
+        <div class="food-card">
+          <div class="food-card-img">🍰</div>
+          <div class="food-card-body">
+            <h6>Chocolate Lava Cake</h6>
+            <div class="food-rating mb-1">★★★★★ <span style="color:var(--muted);font-size:.78rem">(67)</span></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="food-price">$5.99</span>
+              <button class="food-add">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      <a href="#" class="btn btn-primary-red px-5">View Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <p class="section-label text-center">Testimonials</p>
+    <h2 class="section-title text-center mb-5">What Our Customers Say</h2>
+    <div class="row g-4">
+      <div class="col-md-4 fade-up">
+        <div class="testimonial-card">
+          <p>"The fastest delivery I've ever experienced! Food arrived hot and perfectly packaged. Absolutely love FOODIE — it's my go-to every single day."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="reviewer-img">M</div>
+            <div>
+              <div class="reviewer-name">Melissa Gomes</div>
+              <div class="reviewer-role">⭐⭐⭐⭐⭐ Verified Customer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up" style="transition-delay:.15s">
+        <div class="testimonial-card">
+          <p>"Incredible selection of restaurants and the app is super easy to use. The tracking feature is a game-changer — I always know exactly when my food arrives."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="reviewer-img">J</div>
+            <div>
+              <div class="reviewer-name">James Thornton</div>
+              <div class="reviewer-role">⭐⭐⭐⭐⭐ Verified Customer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up" style="transition-delay:.3s">
+        <div class="testimonial-card">
+          <p>"Best food delivery service! The food quality is always top-notch and customer support is incredibly responsive. FOODIE never disappoints!"</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="reviewer-img">S</div>
+            <div>
+              <div class="reviewer-name">Sarah Williams</div>
+              <div class="reviewer-role">⭐⭐⭐⭐⭐ Verified Customer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP DOWNLOAD -->
+<section class="app-section">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <p class="section-label" style="color:rgba(255,255,255,.6)">Mobile App</p>
+        <h2 class="mb-3">Get The Groceries App<br>Order More Easily.</h2>
+        <p>Download our mobile app and enjoy exclusive discounts, faster checkout, and real-time delivery tracking — all in your pocket.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#" class="btn-store"><i class="fab fa-apple"></i><div><div style="font-size:.65rem;font-weight:400">Download on the</div><div>App Store</div></div></a>
+          <a href="#" class="btn-store"><i class="fab fa-google-play"></i><div><div style="font-size:.65rem;font-weight:400">Get it on</div><div>Google Play</div></div></a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div style="font-size:12rem;animation:float 3s ease-in-out infinite;display:inline-block;">📱</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3">FOODIE</div>
+        <p style="font-size:.88rem;line-height:1.7;">Your favourite food, delivered fast. We connect hungry people with the best local restaurants.</p>
+        <div class="social-icons mt-4">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Company</h6>
+        <a href="#">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Our Menu</h6>
+        <a href="#">Burgers</a>
+        <a href="#">Pizza</a>
+        <a href="#">Sushi</a>
+        <a href="#">Desserts</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>My Account</h6>
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Register</a>
+        <a href="#">My Orders</a>
+        <a href="#">Settings</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Contact</h6>
+        <a href="tel:+11234567890">+1 (123) 456-7890</a>
+        <a href="mailto:hello@foodie.com">hello@foodie.com</a>
+        <a href="#">123 Food Street,<br>New York, NY</a>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex justify-content-between flex-wrap gap-3">
+      <span>© 2026 FOODIE. All rights reserved.</span>
+      <div class="d-flex gap-4">
+        <a href="#" style="color:rgba(255,255,255,.5)">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,.5)">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Category tabs
+  document.querySelectorAll('.cat-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

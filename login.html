@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – FOODIE</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #e8192c;
+      --cream: #fff8f0;
+      --dark: #1a0a00;
+      --muted: #7a6a60;
+      --border: #f0e8e0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1,h2,h3,.brand { font-family: 'Playfair Display', serif; }
+
+    /* NAV */
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      box-shadow: 0 2px 20px rgba(0,0,0,.06);
+    }
+    .navbar-brand { font-family:'Playfair Display',serif; font-weight:900; font-size:1.7rem; color:var(--red)!important; letter-spacing:-1px; }
+
+    /* MAIN LAYOUT */
+    .auth-wrapper {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 70px);
+    }
+    @media (max-width: 768px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+      .auth-visual { display: none; }
+    }
+
+    /* LEFT VISUAL PANEL */
+    .auth-visual {
+      background: linear-gradient(160deg, #e8192c 0%, #ff6b7a 50%, #ffd6d6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-visual::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: -100px;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+    .auth-visual::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,.06);
+      border-radius: 50%;
+    }
+    .visual-content { position: relative; z-index: 1; text-align: center; }
+    .visual-emoji { font-size: 8rem; display: block; margin-bottom: 24px; animation: float 3s ease-in-out infinite; }
+    .visual-content h2 { color: #fff; font-size: 2.2rem; margin-bottom: 16px; }
+    .visual-content p { color: rgba(255,255,255,.85); font-size: 1rem; line-height: 1.7; max-width: 300px; margin: 0 auto 32px; }
+    .visual-features { display: flex; flex-direction: column; gap: 14px; }
+    .visual-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,.15);
+      border-radius: 14px;
+      padding: 12px 18px;
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+    }
+    .visual-feature i { font-size: 1.1rem; }
+
+    /* RIGHT FORM PANEL */
+    .auth-form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      background: #fff;
+    }
+    .auth-form-box { width: 100%; max-width: 420px; }
+    .auth-form-box .auth-logo { font-family:'Playfair Display',serif; font-weight:900; font-size:1.5rem; color:var(--red); margin-bottom:8px; }
+    .auth-form-box h2 { font-size: 2rem; font-weight: 900; margin-bottom: 6px; color: var(--dark); }
+    .auth-form-box .subtitle { color: var(--muted); font-size: .92rem; margin-bottom: 36px; }
+
+    /* SOCIAL BUTTONS */
+    .btn-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      font-weight: 600;
+      font-size: .88rem;
+      background: #fff;
+      color: var(--dark);
+      cursor: pointer;
+      transition: all .2s;
+      text-decoration: none;
+      width: 100%;
+    }
+    .btn-social:hover { border-color: var(--red); color: var(--red); transform: translateY(-1px); }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 24px 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* FORM */
+    .form-label { font-size: .85rem; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+    .form-control {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: .92rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: all .2s;
+      background: var(--cream);
+    }
+    .form-control:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(232,25,44,.1); background: #fff; outline: none; }
+    .input-group .form-control { border-right: none; border-radius: 12px 0 0 12px; }
+    .input-group-text {
+      border: 1.5px solid var(--border);
+      border-left: none;
+      border-radius: 0 12px 12px 0;
+      background: var(--cream);
+      cursor: pointer;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .input-group-text:hover { color: var(--red); }
+    .form-check-input:checked { background-color: var(--red); border-color: var(--red); }
+    .form-check-label { font-size: .85rem; color: var(--muted); }
+    .forgot-link { font-size: .85rem; color: var(--red); text-decoration: none; font-weight: 600; }
+    .forgot-link:hover { text-decoration: underline; }
+
+    /* BTN */
+    .btn-submit {
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all .25s;
+      box-shadow: 0 6px 24px rgba(232,25,44,.3);
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
+    .btn-submit:hover { background: #c0001f; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232,25,44,.4); }
+    .signup-link { text-align: center; margin-top: 24px; font-size: .88rem; color: var(--muted); }
+    .signup-link a { color: var(--red); font-weight: 700; text-decoration: none; }
+    .signup-link a:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer { background: var(--dark); color: rgba(255,255,255,.5); text-align: center; padding: 16px; font-size: .8rem; }
+    footer span { color: var(--red); font-family:'Playfair Display',serif; font-weight:700; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">FOODIE</a>
+    <div class="ms-auto d-flex gap-3">
+      <a href="login.html" style="color:var(--red);font-weight:600;font-size:.9rem;text-decoration:none;padding:8px 0">Login</a>
+      <a href="signup.html" style="background:var(--red);color:#fff;border-radius:50px;padding:8px 20px;font-weight:600;font-size:.9rem;text-decoration:none">Sign Up</a>
+    </div>
+  </div>
+</nav>
+
+<!-- AUTH WRAPPER -->
+<div class="auth-wrapper">
+
+  <!-- LEFT VISUAL -->
+  <div class="auth-visual">
+    <div class="visual-content">
+      <span class="visual-emoji">🍔</span>
+      <h2>Welcome Back,<br>Food Lover!</h2>
+      <p>Sign in to track your orders, discover new restaurants, and enjoy exclusive member deals.</p>
+      <div class="visual-features">
+        <div class="visual-feature"><i class="fa fa-bolt"></i> 30-minute express delivery</div>
+        <div class="visual-feature"><i class="fa fa-percent"></i> Exclusive member discounts</div>
+        <div class="visual-feature"><i class="fa fa-map-marker-alt"></i> Real-time order tracking</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+      <div class="auth-logo">FOODIE</div>
+      <h2>Sign In</h2>
+      <p class="subtitle">Enter your credentials to access your account</p>
+
+      <!-- SOCIAL LOGIN -->
+      <div class="row g-3 mb-2">
+        <div class="col-6">
+          <a href="#" class="btn-social"><img src="https://www.google.com/favicon.ico" width="18" height="18" alt="Google"> Google</a>
+        </div>
+        <div class="col-6">
+          <a href="#" class="btn-social"><i class="fab fa-facebook-f" style="color:#1877f2"></i> Facebook</a>
+        </div>
+      </div>
+
+      <div class="divider">or continue with email</div>
+
+      <!-- LOGIN FORM -->
+      <form onsubmit="handleLogin(event)">
+        <div class="mb-3">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control" id="email" placeholder="hello@example.com" required/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="password" placeholder="Enter your password" required/>
+            <span class="input-group-text" onclick="togglePassword('password', this)"><i class="fa fa-eye-slash"></i></span>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="remember"/>
+            <label class="form-check-label" for="remember">Remember me</label>
+          </div>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-submit">Sign In <i class="fa fa-arrow-right ms-1"></i></button>
+      </form>
+
+      <div id="loginMsg" class="mt-3 text-center" style="display:none;"></div>
+
+      <div class="signup-link">
+        Don't have an account? <a href="signup.html">Create one free</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 <span>FOODIE</span> – All rights reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script>
+  function togglePassword(id, btn) {
+    const input = document.getElementById(id);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.className = 'fa fa-eye';
+    } else {
+      input.type = 'password';
+      icon.className = 'fa fa-eye-slash';
+    }
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const btn = document.querySelector('.btn-submit');
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-1"></i> Signing in...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fa fa-check me-1"></i> Signed In!';
+      btn.style.background = '#2ecc71';
+      const msg = document.getElementById('loginMsg');
+      msg.style.display = 'block';
+      msg.innerHTML = '<span style="color:#2ecc71;font-weight:600">✅ Welcome back! Redirecting to home...</span>';
+      setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+    }, 1800);
+  }
+</script>
+</body>
+</html>
